@@ -68,3 +68,24 @@ clearCartButton.addEventListener('click', function () {
 })
 
 // Твой код:
+petShop.addEventListener('click', function(event) {
+  // Проверяем, что кликнули по кнопке с классом 'pet'
+  if (event.target.classList.contains('pet')) {
+    const petId = event.target.id;
+
+    // Проверка лимита корзины (максимум 3 питомца)
+    if (cart.length >= 3) {
+      messageBox.textContent = 'Вы не можете добавить более 3 питомцев';
+      return;
+    }
+
+    // Добавляем питомца в корзину
+    cart.push(petId);
+
+    // Очищаем сообщение об ошибке
+    messageBox.textContent = '';
+
+    // Обновляем отображение корзины
+    updateCartDisplay();
+  }
+});
