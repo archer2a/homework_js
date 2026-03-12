@@ -41,3 +41,35 @@ startButton.addEventListener('click', () => {
 cancelButton.addEventListener('click', () => {
   // your code
 })
+startButton.addEventListener('click', () => {
+  // Если таймер уже запущен, игнорируем повторный клик
+  if (isTimerStarted) return;
+
+  // Запускаем новый отсчёт
+  isTimerStarted = true;
+  let counter = 3;
+  countdownDisplay.textContent = counter; // сразу показываем 3
+
+  timerId = setInterval(() => {
+    counter -= 1;
+    if (counter > 0) {
+      countdownDisplay.textContent = counter;
+    } else {
+      // Достигли 0 – показываем ракету и останавливаем таймер
+      countdownDisplay.textContent = '🚀';
+      clearInterval(timerId);
+      timerId = null;
+      isTimerStarted = false;
+    }
+  }, 1000);
+});
+
+cancelButton.addEventListener('click', () => {
+  // Отмена возможна только во время работы таймера
+  if (isTimerStarted) {
+    clearInterval(timerId);
+    timerId = null;
+    isTimerStarted = false;
+    countdownDisplay.textContent = 'Отменено';
+  }
+});
